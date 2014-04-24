@@ -155,23 +155,23 @@
 
 等一下，我们先来看看header.html里面的内容：
 
-    <!DOCTYPE html>
-    <html>
-      <head>
-        <title>{{.title}}</title>
-        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-        <link rel="stylesheet" type="text/css" href="/public/css/bootstrap.min.css">
-        <link rel="stylesheet" type="text/css" href="/public/css/styles.css">
-        <link rel="shortcut icon" type="image/png" href="/public/img/favicon.png">
-        <script src="/public/js/jquery-1.9.1.min.js" type="text/javascript" charset="utf-8"></script>
-        {{range .moreStyles}}
-          <link rel="stylesheet" type="text/css" href="/public/{{.}}">
-        {{end}}
-        {{range .moreScripts}}
-          <script src="/public/{{.}}" type="text/javascript" charset="utf-8"></script>
-        {{end}}
-      </head>
-      <body>
+     <!DOCTYPE html>
+       <html>
+        <head>
+          <title>{{.title}}</title>
+          <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+          <link rel="stylesheet" type="text/css" href="/public/css/bootstrap.min.css">
+          <link rel="stylesheet" type="text/css" href="/public/css/styles.css">
+          <link rel="shortcut icon" type="image/png" href="/public/img/favicon.png">
+          <script src="/public/js/jquery-1.9.1.min.js" type="text/javascript" charset="utf-8"></script>
+          {{range .moreStyles}}
+            <link rel="stylesheet" type="text/css" href="/public/{{.}}">
+          {{end}}
+          {{range .moreScripts}}
+            <script src="/public/{{.}}" type="text/javascript" charset="utf-8"></script>
+          {{end}}
+        </head>
+        <body>
 
 {{.title}}这是一个变量我们后面会看到，css与js的引入到没什么区别，不过icon这个不错，居然支持png等格式。{{range .moreStyles}}和{{range .moreScripts}}这两个是循环，
 
@@ -180,8 +180,8 @@
 
 那么在header.html的body之后加入下面代码：
 
-<div class="container main-nav">
-    <div class="top-bar">
+      <div class="container main-nav">
+        <div class="top-bar">
         <div class="top-bar-inner">
           <ul class="ul-nav ">
               <li class="{{.home}}">
@@ -218,7 +218,7 @@
 
  好，我们打开views/App/Index.html（话说，大小写很重要的哦，它是根据你方法的名称来加载对于view下的页面），把里面的东西全部替换：
 
-{{set . "title" "Home - GBlog" }}
+    {{set . "title" "Home - GBlog" }}
     {{set . "home" "active" }}
     {{template "header.html" .}}
     <div class="content">
@@ -251,7 +251,7 @@
 
 在view/App/下新建WBlog.html，内容如下：
 
-{{set . "title" "投稿 - GBlog"}}
+    {{set . "title" "投稿 - GBlog"}}
     {{set . "write" "active" }}
     {{template "header.html" .}}
     <div class="content">
